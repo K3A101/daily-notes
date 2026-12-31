@@ -1,23 +1,27 @@
 :root {
   // Colours
-  --primary: #3b5bdb;
-  --secondary: #845ef7;
-  --tertiary: #15aabf;
-  --text: #212529;
+  --primary: #80622a;
+  --secondary: #b89b5e;
+  --tertiary: #9c5137;
+  --text: #2b2520;
   --text-light: #ffffff;
-  --link: #3b5bdb;
-  --background: #ffffff;
-  --background-light: #f8f9fa;
-  --background-dark: #dee2e6;
+  --link: #80622a;
+  --background: #f8f3e9;
+  --background-light: #f1e9da;
+  --background-dark: #e6dac3;
 
-  --muted: #495057;
-  --border: #6c757d;
-  --danger: #c92a2a;
+  --muted: #665b50;
+  --border: #8f7c5b;
+  --danger: #a63d2f;
+  --surface: #fffdf9; // Cards and fields
+  --on-primary: #ffffff; // Text on a primary background
+  --shadow: 0 .4rem 2rem rgb(94 70 28 / .1);
+  --shadow-raised: 0 .8rem 2.8rem rgb(94 70 28 / .2);
   color-scheme: light;
 
   // Fonts (declared in _fonts.scss)
   --font-body: system-ui, sans-serif;
-  --font-heading: system-ui, sans-serif;
+  --font-heading: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
 
   // Motion and spacing (rem is 10px, see _structure.scss)
   --transition: 0.3s ease;
@@ -27,13 +31,19 @@
 
 // Set on <html> by static/js/theme.js
 .dark-mode {
-  --text: #f1f3f5;
-  --link: #91a7ff;
-  --background: #16181d;
-  --background-light: #21242b;
-  --background-dark: #3b4048;
-  --muted: #ced4da;
-  --border: #868e96;
-  --danger: #ffa8a8;
+  --primary: #dcbc7d;
+  --secondary: #a88a52;
+  --text: #f5ecdd;
+  --link: #e5c88d;
+  --background: #1e1914;
+  --background-light: #332a20;
+  --background-dark: #4a3e2f;
+  --muted: #cdbfa9;
+  --border: #9a8768;
+  --danger: #f2a997;
+  --surface: #2a231b;
+  --on-primary: #241c10;
+  --shadow: 0 .4rem 2rem rgb(0 0 0 / .25);
+  --shadow-raised: 0 .8rem 2.8rem rgb(0 0 0 / .5);
   color-scheme: dark;
 }

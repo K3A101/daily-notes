@@ -35,6 +35,14 @@ function formatDate(day) {
   });
 }
 
+function renderGreeting() {
+  const hour = new Date().getHours();
+  let part = 'evening';
+  if (hour >= 5 && hour < 12) part = 'morning';
+  else if (hour >= 12 && hour < 18) part = 'afternoon';
+  el('greeting').textContent = `Good ${part}.`;
+}
+
 /* Entry list */
 
 function matchesFilters(entry) {
@@ -55,21 +63,28 @@ function createCard(entry) {
     return span;
   };
   const mood = moodOf(entry.mood);
-  const meta = [
-    formatDate(entry.date),
+  const labels = [
     mood && `${mood.icon} ${mood.label}`,
-    entry.tags.map((tag) => `#${tag}`).join(' '),
-  ].filter(Boolean).join(' · ');
+    ...entry.tags.map((tag) => `#${tag}`),
+  ].filter(Boolean);
 
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'entry-card';
   if (isStored && entry.id === current.id) button.setAttribute('aria-current', 'true');
-  button.append(part('title', entry.title.trim() || 'Untitled'), part('meta', meta));
-  if (entry.body.trim()) button.append(part('snippet', entry.body.trim().slice(0, 200)));
+  const surface = part('surface', '');
+  surface.append(part('title', entry.title.trim() || 'Untitled'));
+  if (entry.body.trim()) surface.append(part('snippet', entry.body.trim().slice(0, 200)));
+  if (labels.length) {
+    const row = part('labels', '');
+    labels.forEach((label) => row.append(part('label', label), ' '));
+    surface.append(row);
+  }
+  button.append(part('date', formatDate(entry.date)), ' ', surface);
   button.addEventListener('click', () => openEntry(entry.id));
 
   const item = document.createElement('li');
+  item.className = 'entries__item';
   item.append(button);
   return item;
 }
@@ -82,9 +97,11 @@ function renderTagFilter(entries) {
   const selected = select.value;
   select.replaceChildren(new Option('All tags', ''), ...tags.map((tag) => new Option(tag, tag)));
   select.value = tags.includes(selected) ? selected : '';
+  tagSelect.refresh();
 }
 
 function renderList() {
+  renderGreeting();
   const entries = JournalStore.all();
   renderTagFilter(entries);
   const visible = entries.filter(matchesFilters);
@@ -299,6 +316,10 @@ function updateThemeButton() {
   label.append(mood.label);
   el('mood-options').append(label);
 });
+
+// Created after the mood options above have been added
+createSelect(el('filter-mood'));
+const tagSelect = createSelect(el('filter-tag'));
 
 ['title', 'body', 'date', 'tags', 'mood-options'].forEach((id) => el(id).addEventListener('input', scheduleSave));
 ['search', 'filter-mood', 'filter-tag'].forEach((id) => el(id).addEventListener('input', renderList));

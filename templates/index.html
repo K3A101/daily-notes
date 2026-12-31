@@ -10,6 +10,7 @@
   <script src="../static/js/theme.js"></script>
   <script src="../static/js/store.js" defer></script>
   <script src="../static/js/prompts.js" defer></script>
+  <script src="../static/js/select.js" defer></script>
   <script src="../static/js/main.js" defer></script>
 </head>
 <body>
@@ -29,9 +30,16 @@
         <div class="journal" id="journal" data-view="list">
 
           <section class="entries" aria-labelledby="entries-heading">
+            <div class="greeting">
+              <p class="greeting__title" id="greeting"></p>
+              <p class="greeting__text">Take a quiet moment for yourself.</p>
+            </div>
             <div class="entries__top">
               <h2 id="entries-heading" tabindex="-1">Entries</h2>
-              <button class="button primary button--compact" type="button" id="new-entry">New entry</button>
+              <button class="button primary button--compact entries__new" type="button" id="new-entry">
+                <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg>
+                New entry
+              </button>
             </div>
             <div class="entries__filters">
               <div class="field">
@@ -39,11 +47,11 @@
                 <input class="field__input" type="search" id="search" autocomplete="off">
               </div>
               <div class="field">
-                <label class="field__label" for="filter-mood">Mood</label>
+                <label class="field__label" id="filter-mood-label" for="filter-mood">Mood</label>
                 <select class="field__input" id="filter-mood"><option value="">All moods</option></select>
               </div>
               <div class="field">
-                <label class="field__label" for="filter-tag">Tag</label>
+                <label class="field__label" id="filter-tag-label" for="filter-tag">Tag</label>
                 <select class="field__input" id="filter-tag"><option value="">All tags</option></select>
               </div>
             </div>
@@ -51,7 +59,7 @@
             <ul class="entries__list" id="entry-list"></ul>
           </section>
 
-          <section class="editor" aria-labelledby="editor-heading">
+          <section class="editor card" aria-labelledby="editor-heading">
             <button class="button secondary button--compact editor__back" type="button" id="back">Back to entries</button>
             <h2 id="editor-heading" tabindex="-1">New entry</h2>
             <div class="prompt">
@@ -92,7 +100,7 @@
     </section>
   </main>
   <footer id="bottom">
-    <section class="backup" aria-labelledby="backup-heading">
+    <section class="backup card" aria-labelledby="backup-heading">
       <h2 id="backup-heading">Backup</h2>
       <p>Your entries are saved only in this browser, on this device. Clearing your browser data erases them, so download a backup now and then. Restoring adds the entries from a backup to the ones you have here.</p>
       <div class="backup__actions">

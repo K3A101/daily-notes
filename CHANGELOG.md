@@ -12,3 +12,10 @@ Claude updates this file whenever I ask for changes (see CLAUDE.md).
 - Backup and restore through a downloaded file.
 - Dark mode and a phone layout that shows the list and the editor one at a time.
 - Root `index.html` that forwards to the journal, for GitHub Pages.
+- Custom select for the mood and tag filters in `static/js/select.js`, with full keyboard support.
+- Greeting that follows the time of day.
+
+### Changed
+- Cozy cream-and-gold look with serif headings, rounded cards and a warm dark mode.
+- Entries are shown as a timeline, and moods as pill-shaped buttons.
+- On phones and tablets, New entry floats at the bottom of the screen.

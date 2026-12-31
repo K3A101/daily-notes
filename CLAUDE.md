@@ -53,18 +53,18 @@ Daily Notes/
 - Colors and theme values live as CSS custom properties in `_variables.scss`:
   ```scss
   :root {
-    --primary: #3b5bdb;
-    --secondary: #845ef7;
-    --tertiary: #15aabf;
-    --text: #212529;
+    --primary: #80622a;
+    --secondary: #b89b5e;
+    --tertiary: #9c5137;
+    --text: #2b2520;
     --text-light: #ffffff;
-    --link: #3b5bdb;
-    --background: #ffffff;
-    --background-light: #f8f9fa;
-    --background-dark: #dee2e6;
+    --link: #80622a;
+    --background: #f8f3e9;
+    --background-light: #f1e9da;
+    --background-dark: #e6dac3;
     --font-body: system-ui, sans-serif;
-    --font-heading: system-ui, sans-serif;
-    // plus --muted, --border, --danger, dark mode values, --transition, --gap-sm and --gap-sm-md (see the file)
+    --font-heading: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    // plus --surface, --on-primary, --shadow, --muted, --border, --danger, dark mode values, --transition, --gap-sm and --gap-sm-md (see the file)
   }
   ```
   Always use `var(--name)` instead of hard-coded colors.
@@ -92,13 +92,18 @@ Daily Notes/
 ## JavaScript
 
 - Vanilla JS in `static/js/`, loaded with `<script src="..." defer>`.
-- Classic scripts, not ES modules, so the page also works when opened as a file. `theme.js` sets dark mode before first paint, `store.js` is the only file that touches saved entries (localStorage), `prompts.js` holds the writing prompts, `main.js` runs the page.
+- Classic scripts, not ES modules, so the page also works when opened as a file. `theme.js` sets dark mode before first paint, `store.js` is the only file that touches saved entries (localStorage), `prompts.js` holds the writing prompts, `select.js` turns a `<select>` into the custom dropdown (call `refresh()` after changing its options or value from code), `main.js` runs the page.
 
 ## Fonts & assets
 
-- Fonts: body system-ui, sans-serif, headings system-ui, sans-serif (declared in `_fonts.scss`, set in `_variables.scss`)
+- Fonts: body `system-ui`, headings Iowan Old Style / Palatino / Georgia. All come with the device, so nothing is downloaded (set in `_variables.scss`).
 - Icons go in `static/svg/`, images in `static/images/`.
 - Optimize images before adding them.
+
+## Look and feel
+
+- Cozy: cream and gold, serif headings, rounded white cards with soft shadows, pill buttons. Dark mode uses warm browns.
+- The bright gold (`--secondary`) is for decoration only. Text and buttons use `--primary` or `--link`, which have enough contrast.
 
 ## Changelog
 
