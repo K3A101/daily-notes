@@ -6,12 +6,14 @@
   <title>Daily Notes</title>
   <meta name="description" content="A private journal that stays in your own browser.">
   <link rel="icon" href="../static/svg/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../static/css/style.css">
-  <script src="../static/js/theme.js"></script>
-  <script src="../static/js/store.js" defer></script>
-  <script src="../static/js/prompts.js" defer></script>
-  <script src="../static/js/select.js" defer></script>
-  <script src="../static/js/main.js" defer></script>
+  <link rel="stylesheet" href="../static/css/style.css?v=3">
+  <script src="../static/js/theme.js?v=3"></script>
+  <script src="../static/js/crypto.js?v=3" defer></script>
+  <script src="../static/js/store.js?v=3" defer></script>
+  <script src="../static/js/prompts.js?v=3" defer></script>
+  <script src="../static/js/select.js?v=3" defer></script>
+  <script src="../static/js/lock.js?v=3" defer></script>
+  <script src="../static/js/main.js?v=3" defer></script>
 </head>
 <body>
   <a class="skiplink" href="#main">Skip to content</a>
@@ -19,6 +21,7 @@
     <div class="site-header">
       <h1 class="site-header__title">Daily Notes</h1>
       <p class="site-header__streak" id="streak"></p>
+      <button class="button secondary button--compact" type="button" id="lock-now" hidden>Lock</button>
       <button class="button secondary button--compact" type="button" id="theme-toggle">Dark mode</button>
     </div>
   </header>
@@ -27,11 +30,30 @@
       <div>
         <noscript><p>Daily Notes needs JavaScript to save and show your entries.</p></noscript>
         <p class="message" id="message" role="status"></p>
+
+        <section class="lock card" id="lock-screen" aria-labelledby="lock-heading" hidden>
+          <h2 id="lock-heading">Your journal is locked</h2>
+          <form class="lock__form" id="unlock-form">
+            <div class="field">
+              <label class="field__label" for="unlock-passcode">Passcode</label>
+              <input class="field__input" type="password" id="unlock-passcode" autocomplete="current-password" autocapitalize="none" spellcheck="false" aria-describedby="unlock-error">
+            </div>
+            <label class="checkbox"><input type="checkbox" data-shows="unlock-form"> Show passcode</label>
+            <p class="form-error" id="unlock-error" role="alert"></p>
+            <button class="button primary button--compact" type="submit" id="unlock-submit">Unlock</button>
+          </form>
+          <details class="lock__help">
+            <summary>Forgot your passcode?</summary>
+            <p>Nobody can recover it, because it isn't saved anywhere. You can erase the locked entries, start again, and restore a backup if you have one.</p>
+            <button class="button secondary button--compact button--danger" type="button" id="erase-open">Erase entries</button>
+          </details>
+        </section>
+
         <div class="journal" id="journal" data-view="list">
 
           <section class="entries" aria-labelledby="entries-heading">
             <div class="greeting">
-              <p class="greeting__title" id="greeting"></p>
+              <p class="greeting__title" id="greeting" tabindex="-1"></p>
               <p class="greeting__text">Take a quiet moment for yourself.</p>
             </div>
             <div class="entries__top">
@@ -100,9 +122,17 @@
     </section>
   </main>
   <footer id="bottom">
+    <section class="backup card" aria-labelledby="passcode-heading">
+      <h2 id="passcode-heading">Passcode lock</h2>
+      <p id="passcode-status"></p>
+      <div class="backup__actions">
+        <button class="button secondary button--compact" type="button" id="passcode-set">Set a passcode</button>
+        <button class="button secondary button--compact" type="button" id="passcode-remove" hidden>Turn off lock</button>
+      </div>
+    </section>
     <section class="backup card" aria-labelledby="backup-heading">
       <h2 id="backup-heading">Backup</h2>
-      <p>Your entries are saved only in this browser, on this device. Clearing your browser data erases them, so download a backup now and then. Restoring adds the entries from a backup to the ones you have here.</p>
+      <p>Your entries are saved only in this browser, on this device. Clearing your browser data erases them, so download a backup now and then. Restoring adds the entries from a backup to the ones you have here. Backup files are never locked: anyone who opens one can read it, so keep them somewhere safe.</p>
       <div class="backup__actions">
         <button class="button secondary button--compact" type="button" id="backup-download">Download backup</button>
         <button class="button secondary button--compact" type="button" id="backup-restore">Restore backup</button>
@@ -118,6 +148,42 @@
       <div class="dialog__actions">
         <button class="button secondary button--compact" value="cancel">Keep entry</button>
         <button class="button secondary button--compact button--danger" value="delete">Delete entry</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="dialog" id="passcode-dialog" aria-labelledby="passcode-dialog-heading">
+    <form class="lock__form" id="passcode-form">
+      <h2 id="passcode-dialog-heading"></h2>
+      <p id="passcode-dialog-text"></p>
+      <div class="field" id="passcode-current-field">
+        <label class="field__label" for="passcode-current">Current passcode</label>
+        <input class="field__input" type="password" id="passcode-current" autocomplete="current-password" autocapitalize="none" spellcheck="false" aria-describedby="passcode-error">
+      </div>
+      <div class="field" id="passcode-new-field">
+        <label class="field__label" for="passcode-new">New passcode <span class="field__hint">at least 8 characters; a few words is safer than a number</span></label>
+        <input class="field__input" type="password" id="passcode-new" autocomplete="new-password" autocapitalize="none" spellcheck="false" aria-describedby="passcode-error">
+      </div>
+      <div class="field" id="passcode-repeat-field">
+        <label class="field__label" for="passcode-repeat">Repeat new passcode</label>
+        <input class="field__input" type="password" id="passcode-repeat" autocomplete="new-password" autocapitalize="none" spellcheck="false" aria-describedby="passcode-error">
+      </div>
+      <label class="checkbox"><input type="checkbox" data-shows="passcode-form"> Show passcode</label>
+      <p class="form-error" id="passcode-error" role="alert"></p>
+      <div class="dialog__actions">
+        <button class="button primary button--compact" type="submit" id="passcode-submit"></button>
+        <button class="button secondary button--compact" type="button" id="passcode-cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="dialog" id="erase-dialog" aria-labelledby="erase-heading">
+    <form method="dialog">
+      <h2 id="erase-heading">Erase all locked entries?</h2>
+      <p>Every entry in this browser will be gone for good. Only a backup file can bring them back.</p>
+      <div class="dialog__actions">
+        <button class="button secondary button--compact" value="cancel">Keep entries</button>
+        <button class="button secondary button--compact button--danger" value="erase">Erase entries</button>
       </div>
     </form>
   </dialog>

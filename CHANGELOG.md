@@ -14,8 +14,10 @@ Claude updates this file whenever I ask for changes (see CLAUDE.md).
 - Root `index.html` that forwards to the journal, for GitHub Pages.
 - Custom select for the mood and tag filters in `static/js/select.js`, with full keyboard support.
 - Greeting that follows the time of day.
+- Passcode lock that encrypts entries, with a lock screen, a Lock button and automatic locking after five minutes (`static/js/crypto.js` and `static/js/lock.js`).
 
 ### Changed
 - Cozy cream-and-gold look with serif headings, rounded cards and a warm dark mode.
 - Entries are shown as a timeline, and moods as pill-shaped buttons.
 - On phones and tablets, New entry floats at the bottom of the screen.
+- Script and stylesheet links have a version number, so updates show up right away.

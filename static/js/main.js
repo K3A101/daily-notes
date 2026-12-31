@@ -1,5 +1,4 @@
 // Entry point for Daily Notes
-const el = (id) => document.getElementById(id);
 const AUTOSAVE_DELAY = 500;
 
 let current = newDraft(); // The entry in the editor
@@ -131,7 +130,7 @@ function updateEditorState() {
   el('editor-heading').textContent = isStored ? 'Edit entry' : 'New entry';
   el('delete-entry').hidden = !isStored;
   let status = 'Saves automatically while you write.';
-  if (isDirty) status = 'Saving…';
+  if (isDirty || JournalStore.hasUnsaved()) status = 'Saving…';
   else if (isStored) {
     const time = new Date(current.updatedAt).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' });
     status = `Saved ${time}`;
@@ -158,6 +157,11 @@ function scheduleSave() {
   saveTimer = setTimeout(saveNow, AUTOSAVE_DELAY);
 }
 
+function showSaveError() {
+  el('save-status').textContent = 'Not saved';
+  showMessage('This entry could not be saved: your browser\'s storage is full or blocked, or the passcode was changed in another tab. Copy your text somewhere safe before closing this page.', true);
+}
+
 // Returns false only when the browser refused to save
 function saveNow() {
   clearTimeout(saveTimer);
@@ -168,18 +172,21 @@ function saveNow() {
   if (!isEmpty || isStored) {
     entry.updatedAt = new Date().toISOString();
     if (!JournalStore.save(entry)) {
-      el('save-status').textContent = 'Not saved';
-      showMessage('This entry could not be saved: your browser\'s storage is full or blocked. Copy your text somewhere safe before closing this page.', true);
+      showSaveError();
       return false;
     }
     isStored = true;
-    if (el('message').classList.contains('message--error')) showMessage('');
+    if (!JournalStore.hasPasscode()) clearError();
   }
   current = entry;
   isDirty = false;
   updateEditorState();
   renderList();
   return true;
+}
+
+function clearError() {
+  if (el('message').classList.contains('message--error')) showMessage('');
 }
 
 function setView(view) {
@@ -352,14 +359,32 @@ el('backup-file').addEventListener('change', async (event) => {
   event.target.value = ''; // Lets the same file be chosen again
 });
 
-window.addEventListener('storage', (event) => {
-  if (event.key === JournalStore.KEY || event.key === null) syncFromStorage();
+// With a passcode, storing finishes a moment after saveNow()
+JournalStore.onWrite((isStoredNow) => {
+  if (!isStoredNow) {
+    showSaveError();
+    return;
+  }
+  clearError();
+  updateEditorState();
+});
+
+window.addEventListener('storage', async (event) => {
+  if (![JournalStore.KEY, JournalStore.LOCKED_KEY, null].includes(event.key)) return;
+  if (JournalLock.isShowing()) {
+    if (!JournalStore.isLocked()) window.location.reload();
+  } else if (await JournalStore.sync()) {
+    syncFromStorage();
+  } else {
+    window.location.reload();
+  }
 });
 window.addEventListener('pagehide', saveNow);
 window.addEventListener('beforeunload', (event) => {
-  if (!saveNow()) event.preventDefault();
+  if (!saveNow() || JournalStore.hasUnsaved()) event.preventDefault();
 });
 document.addEventListener('visibilitychange', () => {
+  if (JournalLock.isShowing()) return;
   if (document.hidden) {
     saveNow();
   } else if (!isStored && !isDirty) {
@@ -373,5 +398,7 @@ document.addEventListener('visibilitychange', () => {
 });
 
 updateThemeButton();
-fillEditor();
-renderList();
+JournalLock.start(() => {
+  fillEditor();
+  renderList();
+});

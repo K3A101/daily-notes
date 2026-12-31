@@ -92,7 +92,7 @@ Daily Notes/
 ## JavaScript
 
 - Vanilla JS in `static/js/`, loaded with `<script src="..." defer>`.
-- Classic scripts, not ES modules, so the page also works when opened as a file. `theme.js` sets dark mode before first paint, `store.js` is the only file that touches saved entries (localStorage), `prompts.js` holds the writing prompts, `select.js` turns a `<select>` into the custom dropdown (call `refresh()` after changing its options or value from code), `main.js` runs the page.
+- Classic scripts, not ES modules, so the page also works when opened as a file. `theme.js` sets dark mode before first paint, `crypto.js` does the encryption, `store.js` is the only file that touches saved entries (localStorage), `lock.js` runs the lock screen and passcode settings, `prompts.js` holds the writing prompts, `select.js` turns a `<select>` into the custom dropdown (call `refresh()` after changing its options or value from code), `main.js` runs the page.
 
 ## Fonts & assets
 
@@ -100,10 +100,21 @@ Daily Notes/
 - Icons go in `static/svg/`, images in `static/images/`.
 - Optimize images before adding them.
 
+## Passcode lock
+
+- Without a passcode, entries are plain text under `daily-notes.entries`. With one, they are encrypted under `daily-notes.locked` and the plain copy is removed.
+- Never store the passcode or key, and never remove one copy of the entries before the other is stored.
+- Change entries only through `JournalStore.save`, `remove` and `restore`. With a passcode they store a moment later; `hasUnsaved()` and `onWrite()` tell when.
+- After any change to `store.js`, `crypto.js` or `lock.js`, test: wrong passcode, full storage, two open tabs, and locking right after typing.
+
 ## Look and feel
 
 - Cozy: cream and gold, serif headings, rounded white cards with soft shadows, pill buttons. Dark mode uses warm browns.
 - The bright gold (`--secondary`) is for decoration only. Text and buttons use `--primary` or `--link`, which have enough contrast.
+
+## Publishing
+
+- GitHub Pages serves `main`. Browsers keep files for ten minutes, so raise the `?v=` number on every script and stylesheet link in `templates/index.html` when CSS or JS changes. Otherwise old and new files get mixed.
 
 ## Changelog
 

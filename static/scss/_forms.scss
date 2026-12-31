@@ -51,6 +51,33 @@
   }
 }
 
+.checkbox {
+  align-items: center;
+  align-self: flex-start;
+  cursor: pointer;
+  display: flex;
+  font-size: 1.6rem;
+  gap: 1rem;
+  min-height: 3.2rem;
+
+  input {
+    accent-color: var(--primary);
+    height: 2rem;
+    margin: 0;
+    width: 2rem;
+  }
+}
+
+.form-error {
+  color: var(--danger);
+  font-weight: 600;
+  margin: 0;
+
+  &:empty {
+    display: none;
+  }
+}
+
 // Built by static/js/select.js
 .select {
   position: relative;

@@ -8,7 +8,17 @@ Entries are saved in your browser on your own device. They are never sent to Git
 
 - each browser and device has its own entries;
 - clearing your browser data erases them, so use **Download backup** regularly;
-- anyone who uses the same browser profile can read them, because there is no password.
+- anyone who uses the same browser profile can read them, unless you set a passcode.
+
+## Passcode lock
+
+Choose **Set a passcode** at the bottom of the page. Your entries are then encrypted (AES-256, with a key made from your passcode), and the journal locks when you close it or after five minutes without activity.
+
+- A forgotten passcode can't be recovered. A backup file is the only way back.
+- Backup files are not encrypted, so keep them somewhere safe.
+- Each browser has its own passcode.
+
+## Move entries
 
 To move entries to another device, download a backup and choose **Restore backup** there. Don't add backup files to this repository.
 

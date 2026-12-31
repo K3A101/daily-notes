@@ -1,5 +1,5 @@
 @use 'helpers/mixins' as *;
-// Greeting, entry timeline, editor, backup area and delete dialog
+// Greeting, lock screen, entry timeline, editor, backup area and delete dialog
 
 body {
   margin: 0;
@@ -49,6 +49,45 @@ body {
   &__text {
     color: var(--muted);
     margin: .4rem 0 0;
+  }
+}
+
+.lock {
+  margin: 2rem auto;
+  max-width: 48rem;
+
+  h2 {
+    font-size: 2.8rem;
+    font-weight: 600;
+    margin: 0 0 var(--gap-sm-md);
+    text-align: center;
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-sm);
+
+    p {
+      margin: 0;
+    }
+  }
+
+  &__help {
+    font-size: 1.6rem;
+    margin-top: var(--gap-sm-md);
+
+    summary {
+      color: var(--link);
+      cursor: pointer;
+      font-weight: 600;
+      padding-block: .8rem;
+    }
+
+    p {
+      color: var(--muted);
+      margin-block: .8rem var(--gap-sm);
+    }
   }
 }
 
@@ -300,10 +339,14 @@ body {
 
 .backup {
   color: var(--text);
-  margin-block: var(--gap-sm-md) 4.8rem;
+  margin-top: var(--gap-sm-md);
 
-  @include respond-to('up-to-md') {
-    margin-bottom: 10rem; // Room for the floating New entry button
+  &:last-child {
+    margin-bottom: 4.8rem;
+
+    @include respond-to('up-to-md') {
+      margin-bottom: 10rem; // Room for the floating New entry button
+    }
   }
 
   h2 {
