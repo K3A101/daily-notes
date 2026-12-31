@@ -1,0 +1,39 @@
+:root {
+  // Colours
+  --primary: #3b5bdb;
+  --secondary: #845ef7;
+  --tertiary: #15aabf;
+  --text: #212529;
+  --text-light: #ffffff;
+  --link: #3b5bdb;
+  --background: #ffffff;
+  --background-light: #f8f9fa;
+  --background-dark: #dee2e6;
+
+  --muted: #495057;
+  --border: #6c757d;
+  --danger: #c92a2a;
+  color-scheme: light;
+
+  // Fonts (declared in _fonts.scss)
+  --font-body: system-ui, sans-serif;
+  --font-heading: system-ui, sans-serif;
+
+  // Motion and spacing (rem is 10px, see _structure.scss)
+  --transition: 0.3s ease;
+  --gap-sm: 1.6rem;
+  --gap-sm-md: 2.4rem;
+}
+
+// Set on <html> by static/js/theme.js
+.dark-mode {
+  --text: #f1f3f5;
+  --link: #91a7ff;
+  --background: #16181d;
+  --background-light: #21242b;
+  --background-dark: #3b4048;
+  --muted: #ced4da;
+  --border: #868e96;
+  --danger: #ffa8a8;
+  color-scheme: dark;
+}

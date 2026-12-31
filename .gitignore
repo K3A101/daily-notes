@@ -1,0 +1,6 @@
+node_modules/
+.idea/
+.DS_Store
+
+# Journal backups are private
+daily-notes-backup-*.json

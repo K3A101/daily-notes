@@ -1,0 +1,108 @@
+@use 'helpers/mixins' as *;
+// Form inputs; buttons live in _text.scss, with the compact version here
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+  min-width: 0;
+
+  &__label {
+    font-size: 1.6rem;
+    font-weight: 600;
+  }
+
+  &__hint {
+    color: var(--muted);
+    font-size: 1.4rem;
+    font-weight: 400;
+  }
+
+  &__input {
+    background: var(--background);
+    border: .1rem solid var(--border);
+    border-radius: .8rem;
+    box-sizing: border-box;
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 1.6rem; // Below 16px, iPhones zoom in on focus
+    min-height: 4.8rem;
+    padding: 1rem 1.2rem;
+    width: 100%;
+  }
+
+  &__input--body {
+    line-height: 1.7;
+    min-height: 32rem;
+    resize: vertical;
+  }
+}
+
+.moods {
+  border: 0;
+  margin: 0;
+  min-width: 0;
+  padding: 0;
+
+  &__options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .8rem;
+    margin-top: .6rem;
+  }
+
+  &__option {
+    align-items: center;
+    border: .1rem solid var(--border);
+    border-radius: .8rem;
+    cursor: pointer;
+    display: flex;
+    font-size: 1.6rem;
+    gap: .6rem;
+    min-height: 4.4rem;
+    padding: 0 1.2rem;
+
+    &:has(:checked) {
+      background: var(--background-light);
+      border-color: var(--link);
+      box-shadow: inset 0 0 0 .1rem var(--link);
+    }
+  }
+
+  input {
+    accent-color: var(--link);
+    margin: 0;
+  }
+}
+
+button.button.button--compact {
+  box-shadow: .4rem .4rem 0 0 var(--background-dark);
+  color: var(--text);
+  height: auto;
+  min-height: 4.4rem;
+  padding: .6rem 1.6rem;
+  transition: box-shadow var(--transition); // Colours switch at once with dark mode
+
+  &.primary {
+    color: var(--text-light);
+  }
+
+  &.secondary {
+    box-shadow: .4rem .4rem 0 0 var(--primary);
+  }
+
+  &.button--danger {
+    box-shadow: .4rem .4rem 0 0 var(--background-dark);
+    border-color: var(--danger);
+    color: var(--danger);
+  }
+
+  &:hover, &:focus {
+    box-shadow: none;
+  }
+}
+
+:focus-visible {
+  outline: .3rem solid var(--link);
+  outline-offset: .2rem;
+}

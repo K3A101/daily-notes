@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily Notes</title>
+  <meta name="description" content="A private journal that stays in your own browser.">
+  <link rel="icon" href="../static/svg/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../static/css/style.css">
+  <script src="../static/js/theme.js"></script>
+  <script src="../static/js/store.js" defer></script>
+  <script src="../static/js/prompts.js" defer></script>
+  <script src="../static/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skiplink" href="#main">Skip to content</a>
+  <header id="top">
+    <div class="site-header">
+      <h1 class="site-header__title">Daily Notes</h1>
+      <p class="site-header__streak" id="streak"></p>
+      <button class="button secondary button--compact" type="button" id="theme-toggle">Dark mode</button>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="content-grid p-y-s">
+      <div>
+        <noscript><p>Daily Notes needs JavaScript to save and show your entries.</p></noscript>
+        <p class="message" id="message" role="status"></p>
+        <div class="journal" id="journal" data-view="list">
+
+          <section class="entries" aria-labelledby="entries-heading">
+            <div class="entries__top">
+              <h2 id="entries-heading" tabindex="-1">Entries</h2>
+              <button class="button primary button--compact" type="button" id="new-entry">New entry</button>
+            </div>
+            <div class="entries__filters">
+              <div class="field">
+                <label class="field__label" for="search">Search</label>
+                <input class="field__input" type="search" id="search" autocomplete="off">
+              </div>
+              <div class="field">
+                <label class="field__label" for="filter-mood">Mood</label>
+                <select class="field__input" id="filter-mood"><option value="">All moods</option></select>
+              </div>
+              <div class="field">
+                <label class="field__label" for="filter-tag">Tag</label>
+                <select class="field__input" id="filter-tag"><option value="">All tags</option></select>
+              </div>
+            </div>
+            <p class="entries__count" id="entry-count"></p>
+            <ul class="entries__list" id="entry-list"></ul>
+          </section>
+
+          <section class="editor" aria-labelledby="editor-heading">
+            <button class="button secondary button--compact editor__back" type="button" id="back">Back to entries</button>
+            <h2 id="editor-heading" tabindex="-1">New entry</h2>
+            <div class="prompt">
+              <p class="prompt__text" id="prompt-text" aria-live="polite" hidden></p>
+              <button class="button secondary button--compact" type="button" id="prompt-next">Give me a prompt</button>
+              <button class="button secondary button--compact" type="button" id="prompt-use" hidden>Use this prompt</button>
+            </div>
+            <div class="editor__row">
+              <div class="field">
+                <label class="field__label" for="title">Title</label>
+                <input class="field__input" type="text" id="title" autocomplete="off">
+              </div>
+              <div class="field">
+                <label class="field__label" for="date">Date</label>
+                <input class="field__input" type="date" id="date" required>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field__label" for="body">Your thoughts</label>
+              <textarea class="field__input field__input--body" id="body"></textarea>
+            </div>
+            <fieldset class="moods">
+              <legend class="field__label">Mood</legend>
+              <div class="moods__options" id="mood-options"></div>
+            </fieldset>
+            <div class="field">
+              <label class="field__label" for="tags">Tags <span class="field__hint">separated by commas, such as work, family</span></label>
+              <input class="field__input" type="text" id="tags" autocomplete="off" autocapitalize="none">
+            </div>
+            <div class="editor__actions">
+              <p class="editor__status" id="save-status"></p>
+              <button class="button secondary button--compact button--danger" type="button" id="delete-entry" hidden>Delete entry</button>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="bottom">
+    <section class="backup" aria-labelledby="backup-heading">
+      <h2 id="backup-heading">Backup</h2>
+      <p>Your entries are saved only in this browser, on this device. Clearing your browser data erases them, so download a backup now and then. Restoring adds the entries from a backup to the ones you have here.</p>
+      <div class="backup__actions">
+        <button class="button secondary button--compact" type="button" id="backup-download">Download backup</button>
+        <button class="button secondary button--compact" type="button" id="backup-restore">Restore backup</button>
+        <input type="file" id="backup-file" accept=".json,application/json" aria-label="Backup file" hidden>
+      </div>
+    </section>
+  </footer>
+
+  <dialog class="dialog" id="delete-dialog" aria-labelledby="delete-heading">
+    <form method="dialog">
+      <h2 id="delete-heading">Delete this entry?</h2>
+      <p>This can't be undone.</p>
+      <div class="dialog__actions">
+        <button class="button secondary button--compact" value="cancel">Keep entry</button>
+        <button class="button secondary button--compact button--danger" value="delete">Delete entry</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

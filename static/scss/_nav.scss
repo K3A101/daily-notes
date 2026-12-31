@@ -1,0 +1,30 @@
+@use 'helpers/mixins' as *;
+// Page header: name, streak and dark mode switch
+
+header#top {
+  background: var(--background-light);
+  border-bottom: .1rem solid var(--background-dark);
+}
+
+.site-header {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem var(--gap-sm);
+  padding-block: 1.6rem;
+
+  &__title {
+    font-size: 2.4rem;
+    margin: 0 auto 0 0;
+  }
+
+  &__streak {
+    color: var(--muted);
+    margin: 0;
+
+    @include respond-to('up-to-xs') {
+      flex-basis: 100%;
+      order: 1;
+    }
+  }
+}

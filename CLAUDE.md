@@ -1,0 +1,120 @@
+# CLAUDE.md
+
+This file guides Claude Code when working in this repository.
+
+## Project overview
+
+- **Name:** Daily Notes
+- **Purpose:** A private journal that runs in the browser and stores entries only on the user's own device.
+- **Type:** Static front-end site (HTML + SCSS + vanilla JS)
+- **Language of content:** English
+
+## Folder structure
+
+```
+Daily Notes/
+├── templates/
+│   └── index.html          # Page markup
+├── static/
+│   ├── scss/               # Source styles — edit these
+│   │   ├── style.scss      # Entry point: only @use partials, no rules
+│   │   ├── _variables.scss # CSS custom properties (colors, etc.) on :root
+│   │   ├── _fonts.scss     # @font-face / font imports
+│   │   ├── _text.scss      # Typography (headings, links, buttons)
+│   │   ├── _structure.scss # Base layout (body, skiplink, grids, padding utilities)
+│   │   ├── _nav.scss       # Navigation
+│   │   ├── _forms.scss     # Inputs, buttons, form elements
+│   │   ├── _journal.scss   # Entry list, editor, dialog
+│   │   └── helpers/
+│   │       └── _mixins.scss # Reusable mixins (breakpoints, etc.)
+│   ├── css/                # Compiled output — DO NOT edit by hand
+│   │   ├── style.css
+│   │   └── style.css.map
+│   ├── js/                 # Scripts
+│   ├── images/             # Raster images (jpg, png, webp)
+│   └── svg/                # Icons and vector graphics
+├── index.html              # Forwards to templates/index.html
+├── CHANGELOG.md            # Log of changes, newest first — keep updated
+├── package.json
+└── CLAUDE.md
+```
+
+## Build / compile
+
+- SCSS is compiled with Dart Sass: `static/scss/style.scss` → `static/css/style.css`
+- Command: `npm run watch` (or `npm run build` for a one-off)
+- Never edit files in `static/css/` directly; change the SCSS and recompile.
+
+## SCSS conventions
+
+- Use the module system (`@use`), not `@import`.
+- Every partial is prefixed with `_` and registered in `style.scss`.
+- Partials that need mixins start with `@use 'helpers/mixins' as *;`.
+- Colors and theme values live as CSS custom properties in `_variables.scss`:
+  ```scss
+  :root {
+    --primary: #3b5bdb;
+    --secondary: #845ef7;
+    --tertiary: #15aabf;
+    --text: #212529;
+    --text-light: #ffffff;
+    --link: #3b5bdb;
+    --background: #ffffff;
+    --background-light: #f8f9fa;
+    --background-dark: #dee2e6;
+    --font-body: system-ui, sans-serif;
+    --font-heading: system-ui, sans-serif;
+    // plus --muted, --border, --danger, dark mode values, --transition, --gap-sm and --gap-sm-md (see the file)
+  }
+  ```
+  Always use `var(--name)` instead of hard-coded colors.
+- Put new styles in the partial that matches their concern; create a new partial only for a genuinely new area (e.g. `_cards.scss`) and add it to `style.scss`.
+- Class naming: BEM: `.block__element--modifier`
+- Responsive styles use the `respond-to()` mixin from `helpers/_mixins.scss`; prefer `from-*` (mobile-first). Breakpoints: sm 576px, md 768px, lg 992px, xl 1200px, xxl 1440px.
+- `_structure.scss`, `_text.scss` and `helpers/_mixins.scss` are the standard base; extend them rather than rewriting them.
+
+## Layout system
+
+- `html` uses `font-size: 62.5%`, so `1rem = 10px` and `1.6rem = 16px`. Write sizes in `rem`.
+- `header#top`, `footer#bottom`, `.content-grid` and `.layout-grid` share a named-line grid (`full-width`, `breakout`, `content`). Direct children sit in the `content` column by default; add `.breakout` or `.full-width` to a child to widen it. Add `.two-third` or `.half` to the grid element for a narrower content column.
+- Inside `main`, padding utilities `.p-y-s|m|l` (vertical) and `.p-x-s|m|l` (horizontal) are available.
+- `respond-to()` values: `only-xs|sm|md|lg|xl|xxl`, `up-to-xs|sm|md|lg|xl`, `from-sm|md|lg|xl|xxl`, plus `fine` and `coarse` for pointer type.
+- Keep the `.skiplink` as the first element in `<body>` and `id="main"` on `<main>`.
+
+## HTML conventions
+
+- Semantic HTML5 (`header`, `nav`, `main`, `section`, `footer`).
+- Set `<html lang="en">` and a meaningful `<title>`.
+- Link the compiled stylesheet: `<link rel="stylesheet" href="../static/css/style.css">`
+- Images need descriptive `alt` text; decorative images use `alt=""`.
+- Accessibility target: WCAG 2.2 AA
+
+## JavaScript
+
+- Vanilla JS in `static/js/`, loaded with `<script src="..." defer>`.
+- Classic scripts, not ES modules, so the page also works when opened as a file. `theme.js` sets dark mode before first paint, `store.js` is the only file that touches saved entries (localStorage), `prompts.js` holds the writing prompts, `main.js` runs the page.
+
+## Fonts & assets
+
+- Fonts: body system-ui, sans-serif, headings system-ui, sans-serif (declared in `_fonts.scss`, set in `_variables.scss`)
+- Icons go in `static/svg/`, images in `static/images/`.
+- Optimize images before adding them.
+
+## Changelog
+
+- `CHANGELOG.md` lives in the project root, newest entries first, one `## YYYY-MM-DD` heading per day.
+- Under each date, group bullets by `### Added`, `### Changed`, `### Fixed` or `### Removed`.
+- Whenever I ask for a change that edits project files, add an entry in the same turn, before replying. Reuse today's date heading if it exists; otherwise create it at the top.
+- One short, plain-language bullet per change, naming the file or feature (e.g. "Added contact form styles to `_forms.scss`").
+- Don't log changes to `CHANGELOG.md` itself, and don't log questions, explanations or edits that were reverted before finishing.
+
+## Working agreements for Claude
+
+- Keep changes small and match the existing structure above.
+- Don't add frameworks or dependencies without asking.
+- After changing SCSS, remind me to recompile (or run the build command).
+- Ignore `node_modules/`, `.idea/`, and `.DS_Store`.
+- Update `CHANGELOG.md` for every change I ask for (see Changelog above).
+- Never commit real journal entries or backup files; the repository is public.
+- Show entry text with `textContent`, never `innerHTML`.
+- The root `index.html` only forwards to `templates/index.html`, so GitHub Pages has a start page. Keep it.

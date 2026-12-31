@@ -1,0 +1,356 @@
+// Entry point for Daily Notes
+const el = (id) => document.getElementById(id);
+const AUTOSAVE_DELAY = 500;
+
+let current = newDraft(); // The entry in the editor
+let isStored = false;     // Whether that entry exists in storage
+let isDirty = false;      // Whether the editor has changes that aren't stored
+let saveTimer = null;
+let currentPrompt = '';
+
+function newDraft() {
+  const now = new Date();
+  return {
+    id: `${now.getTime()}-${Math.random().toString(36).slice(2, 10)}`,
+    date: JournalStore.toDay(now),
+    title: '',
+    body: '',
+    mood: '',
+    tags: [],
+    createdAt: now.toISOString(),
+    updatedAt: now.toISOString(),
+  };
+}
+
+function showMessage(text, isError = false) {
+  el('message').textContent = text;
+  el('message').classList.toggle('message--error', isError);
+}
+
+const moodOf = (id) => JournalStore.MOODS.find((mood) => mood.id === id);
+
+function formatDate(day) {
+  return JournalStore.fromDay(day).toLocaleDateString('en-GB', {
+    weekday: 'short', day: 'numeric', month: 'short', year: 'numeric',
+  });
+}
+
+/* Entry list */
+
+function matchesFilters(entry) {
+  const words = el('search').value.toLowerCase().split(/\s+/).filter(Boolean);
+  const mood = el('filter-mood').value;
+  const tag = el('filter-tag').value;
+  const haystack = [entry.title, entry.body, ...entry.tags].join(' ').toLowerCase();
+  return words.every((word) => haystack.includes(word))
+    && (!mood || entry.mood === mood)
+    && (!tag || entry.tags.includes(tag));
+}
+
+function createCard(entry) {
+  const part = (name, text) => {
+    const span = document.createElement('span');
+    span.className = `entry-card__${name}`;
+    span.textContent = text;
+    return span;
+  };
+  const mood = moodOf(entry.mood);
+  const meta = [
+    formatDate(entry.date),
+    mood && `${mood.icon} ${mood.label}`,
+    entry.tags.map((tag) => `#${tag}`).join(' '),
+  ].filter(Boolean).join(' · ');
+
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'entry-card';
+  if (isStored && entry.id === current.id) button.setAttribute('aria-current', 'true');
+  button.append(part('title', entry.title.trim() || 'Untitled'), part('meta', meta));
+  if (entry.body.trim()) button.append(part('snippet', entry.body.trim().slice(0, 200)));
+  button.addEventListener('click', () => openEntry(entry.id));
+
+  const item = document.createElement('li');
+  item.append(button);
+  return item;
+}
+
+function renderTagFilter(entries) {
+  const select = el('filter-tag');
+  const tags = [...new Set(entries.flatMap((entry) => entry.tags))].sort();
+  const shown = [...select.options].slice(1).map((option) => option.value);
+  if (tags.join() === shown.join()) return;
+  const selected = select.value;
+  select.replaceChildren(new Option('All tags', ''), ...tags.map((tag) => new Option(tag, tag)));
+  select.value = tags.includes(selected) ? selected : '';
+}
+
+function renderList() {
+  const entries = JournalStore.all();
+  renderTagFilter(entries);
+  const visible = entries.filter(matchesFilters);
+  el('entry-list').replaceChildren(...visible.map(createCard));
+
+  let count = `${entries.length} ${entries.length === 1 ? 'entry' : 'entries'}`;
+  if (!entries.length) count = 'Nothing here yet. Write your first entry.';
+  else if (visible.length !== entries.length) count = `${visible.length} of ${count} match`;
+  el('entry-count').textContent = count;
+
+  const days = JournalStore.streak(entries);
+  el('streak').textContent = days ? `${days}-day streak` : 'Write today to start a streak';
+}
+
+/* Editor */
+
+function fillEditor() {
+  el('title').value = current.title;
+  el('date').value = current.date;
+  el('body').value = current.body;
+  el('tags').value = current.tags.join(', ');
+  document.querySelector(`input[name="mood"][value="${current.mood}"]`).checked = true;
+  updateEditorState();
+}
+
+function updateEditorState() {
+  el('editor-heading').textContent = isStored ? 'Edit entry' : 'New entry';
+  el('delete-entry').hidden = !isStored;
+  let status = 'Saves automatically while you write.';
+  if (isDirty) status = 'Saving…';
+  else if (isStored) {
+    const time = new Date(current.updatedAt).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' });
+    status = `Saved ${time}`;
+  }
+  el('save-status').textContent = status;
+}
+
+function readEditor() {
+  const date = el('date').value;
+  return {
+    ...current,
+    title: el('title').value,
+    body: el('body').value,
+    date: JournalStore.isDay(date) ? date : current.date,
+    mood: document.querySelector('input[name="mood"]:checked').value,
+    tags: JournalStore.parseTags(el('tags').value),
+  };
+}
+
+function scheduleSave() {
+  isDirty = true;
+  updateEditorState();
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveNow, AUTOSAVE_DELAY);
+}
+
+// Returns false only when the browser refused to save
+function saveNow() {
+  clearTimeout(saveTimer);
+  if (!isDirty) return true;
+
+  const entry = readEditor();
+  const isEmpty = !entry.title.trim() && !entry.body.trim() && !entry.mood && !entry.tags.length;
+  if (!isEmpty || isStored) {
+    entry.updatedAt = new Date().toISOString();
+    if (!JournalStore.save(entry)) {
+      el('save-status').textContent = 'Not saved';
+      showMessage('This entry could not be saved: your browser\'s storage is full or blocked. Copy your text somewhere safe before closing this page.', true);
+      return false;
+    }
+    isStored = true;
+    if (el('message').classList.contains('message--error')) showMessage('');
+  }
+  current = entry;
+  isDirty = false;
+  updateEditorState();
+  renderList();
+  return true;
+}
+
+function setView(view) {
+  el('journal').dataset.view = view;
+}
+
+function showEntry(entry, stored) {
+  current = entry;
+  isStored = stored;
+  isDirty = false;
+  clearTimeout(saveTimer);
+  fillEditor();
+  renderList();
+}
+
+function openEntry(id) {
+  if (!saveNow()) return;
+  const entry = JournalStore.all().find((item) => item.id === id);
+  if (!entry) return renderList();
+  showMessage('');
+  showEntry(entry, true);
+  setView('editor');
+  el('editor-heading').focus();
+}
+
+function startNewEntry() {
+  if (!saveNow()) return;
+  showMessage('');
+  showEntry(newDraft(), false);
+  setView('editor');
+  el('title').focus();
+}
+
+function deleteCurrent() {
+  if (!JournalStore.remove(current.id)) {
+    showMessage('The entry could not be deleted: your browser\'s storage is blocked.', true);
+    return;
+  }
+  showEntry(newDraft(), false);
+  setView('list');
+  showMessage('Entry deleted.');
+  el('entries-heading').focus();
+}
+
+/* Prompts */
+
+function nextPrompt() {
+  const choices = JOURNAL_PROMPTS.filter((prompt) => prompt !== currentPrompt);
+  currentPrompt = choices[Math.floor(Math.random() * choices.length)];
+  el('prompt-text').hidden = false;
+  el('prompt-text').textContent = currentPrompt;
+  el('prompt-next').textContent = 'Another prompt';
+  el('prompt-use').hidden = false;
+}
+
+function usePrompt() {
+  if (!el('title').value.trim()) el('title').value = currentPrompt;
+  else el('body').value = `${el('body').value.trimEnd()}\n\n${currentPrompt}\n`.trimStart();
+  scheduleSave();
+  el('body').focus();
+}
+
+/* Backup */
+
+function downloadBackup() {
+  if (!saveNow()) return;
+  const entries = JournalStore.all();
+  if (!entries.length) {
+    showMessage('There are no entries to back up yet.');
+    return;
+  }
+  const url = URL.createObjectURL(new Blob([JournalStore.toJSON(entries)], { type: 'application/json' }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `daily-notes-backup-${JournalStore.toDay(new Date())}.json`;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+async function restoreBackup(file) {
+  if (!file || !saveNow()) return;
+  let result;
+  try {
+    result = JournalStore.restore(await file.text());
+  } catch {
+    showMessage('That file is not a Daily Notes backup. Your entries have not changed.', true);
+    return;
+  }
+  if (!result.ok) {
+    showMessage('The backup could not be restored: your browser\'s storage is full or blocked.', true);
+    return;
+  }
+  syncFromStorage();
+  showMessage(`Backup restored: ${result.added} added, ${result.updated} updated.`);
+}
+
+// Storage changed outside the editor (another tab, or a restored backup)
+function syncFromStorage() {
+  if (isStored && !isDirty) {
+    const latest = JournalStore.all().find((entry) => entry.id === current.id);
+    if (!latest) {
+      showEntry(newDraft(), false);
+      return;
+    }
+    if (latest.updatedAt !== current.updatedAt) {
+      showEntry(latest, true);
+      return;
+    }
+  }
+  renderList();
+}
+
+/* Set up the page */
+
+function updateThemeButton() {
+  el('theme-toggle').textContent = JournalTheme.isDark() ? 'Light mode' : 'Dark mode';
+}
+
+[{ id: '', label: 'Not set', icon: '' }, ...JournalStore.MOODS].forEach((mood) => {
+  const label = document.createElement('label');
+  label.className = 'moods__option';
+  const input = document.createElement('input');
+  input.type = 'radio';
+  input.name = 'mood';
+  input.value = mood.id;
+  label.append(input);
+  if (mood.icon) {
+    const icon = document.createElement('span');
+    icon.setAttribute('aria-hidden', 'true');
+    icon.textContent = mood.icon;
+    label.append(icon);
+    el('filter-mood').add(new Option(mood.label, mood.id));
+  }
+  label.append(mood.label);
+  el('mood-options').append(label);
+});
+
+['title', 'body', 'date', 'tags', 'mood-options'].forEach((id) => el(id).addEventListener('input', scheduleSave));
+['search', 'filter-mood', 'filter-tag'].forEach((id) => el(id).addEventListener('input', renderList));
+
+el('new-entry').addEventListener('click', startNewEntry);
+el('back').addEventListener('click', () => {
+  if (!saveNow()) return;
+  setView('list');
+  el('entries-heading').focus();
+});
+el('prompt-next').addEventListener('click', nextPrompt);
+el('prompt-use').addEventListener('click', usePrompt);
+el('theme-toggle').addEventListener('click', () => {
+  JournalTheme.toggle();
+  updateThemeButton();
+});
+
+el('delete-entry').addEventListener('click', () => {
+  el('delete-dialog').returnValue = '';
+  el('delete-dialog').showModal();
+});
+el('delete-dialog').addEventListener('close', () => {
+  if (el('delete-dialog').returnValue === 'delete') deleteCurrent();
+});
+
+el('backup-download').addEventListener('click', downloadBackup);
+el('backup-restore').addEventListener('click', () => el('backup-file').click());
+el('backup-file').addEventListener('change', async (event) => {
+  await restoreBackup(event.target.files[0]);
+  event.target.value = ''; // Lets the same file be chosen again
+});
+
+window.addEventListener('storage', (event) => {
+  if (event.key === JournalStore.KEY || event.key === null) syncFromStorage();
+});
+window.addEventListener('pagehide', saveNow);
+window.addEventListener('beforeunload', (event) => {
+  if (!saveNow()) event.preventDefault();
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    saveNow();
+  } else if (!isStored && !isDirty) {
+    // A blank page left open overnight should get today's date
+    current = newDraft();
+    fillEditor();
+    renderList();
+  } else {
+    renderList();
+  }
+});
+
+updateThemeButton();
+fillEditor();
+renderList();
