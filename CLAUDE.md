@@ -35,6 +35,8 @@ Daily Notes/
 │   ├── images/             # Raster images (jpg, png, webp)
 │   └── svg/                # Icons and vector graphics
 ├── index.html              # Forwards to templates/index.html
+├── manifest.webmanifest    # Name, icon and colors of the installed app
+├── sw.js                   # Service worker: lets the app open without internet
 ├── CHANGELOG.md            # Log of changes, newest first — keep updated
 ├── package.json
 └── CLAUDE.md
@@ -93,7 +95,7 @@ Daily Notes/
 ## JavaScript
 
 - Vanilla JS in `static/js/`, loaded with `<script src="..." defer>`.
-- Classic scripts, not ES modules, so the page also works when opened as a file. `theme.js` sets dark mode before first paint, `crypto.js` does the encryption, `store.js` is the only file that touches saved entries (localStorage), `lock.js` runs the lock screen and passcode settings, `prompts.js` holds the writing prompts, `rich-text.js` cleans and converts formatted text, `rich-editor.js` runs the formatting editor, `rich-popups.js` its link and emoji popups, `emojis.js` holds the emoji list, `select.js` turns a `<select>` into the custom dropdown (call `refresh()` after changing its options or value from code), `main.js` runs the page.
+- Classic scripts, not ES modules, so the page also works when opened as a file. `theme.js` sets dark mode before first paint, `crypto.js` does the encryption, `store.js` is the only file that touches saved entries (localStorage), `lock.js` runs the lock screen and passcode settings, `prompts.js` holds the writing prompts, `rich-text.js` cleans and converts formatted text, `rich-editor.js` runs the formatting editor, `rich-popups.js` its link and emoji popups, `emojis.js` holds the emoji list, `select.js` turns a `<select>` into the custom dropdown (call `refresh()` after changing its options or value from code), `main.js` runs the page, `pwa.js` handles installing and runs last.
 
 ## Fonts & assets
 
@@ -123,6 +125,13 @@ Daily Notes/
 ## Publishing
 
 - GitHub Pages serves `main`. Browsers keep files for ten minutes, so raise the `?v=` number on every script and stylesheet link in `templates/index.html` when CSS or JS changes. Otherwise old and new files get mixed.
+
+## Installed app
+
+- `sw.js` must stay in the project root, or it can't cover the whole app. It stores every file that `templates/index.html` links to with `../`, so new files are included by themselves.
+- Files with a `?v=` number are always served from the stored copy. Without raising the number, people who installed the app never get the change.
+- The bar color in `theme.js` and `manifest.webmanifest` repeats `--background`; change them together.
+- The app icons in `static/images/` are exports of `static/svg/app-icon.svg` (180, 192 and 512 pixels).
 
 ## Changelog
 

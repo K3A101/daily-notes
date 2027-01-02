@@ -18,6 +18,15 @@ Choose **Set a passcode** at the bottom of the page. Your entries are then encry
 - Backup files are not encrypted, so keep them somewhere safe.
 - Each browser has its own passcode.
 
+## Install it on your phone
+
+Open the live link on your phone:
+
+- **iPhone or iPad:** in Safari, tap the Share button, then **Add to Home Screen**. The installed app starts empty, so move your entries with a backup.
+- **Android:** in Chrome, tap **Install** at the bottom of the page, or choose **Add to Home screen** in the menu.
+
+After the first visit it also opens without internet. Updates arrive by themselves the next time you open it online.
+
 ## Move entries
 
 To move entries to another device, download a backup and choose **Restore backup** there. Don't add backup files to this repository.

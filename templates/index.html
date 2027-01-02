@@ -5,19 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Daily Notes</title>
   <meta name="description" content="A private journal that stays in your own browser.">
+  <meta name="theme-color" id="theme-color" content="#f8f3e9">
+  <meta name="apple-mobile-web-app-title" content="Daily Notes">
   <link rel="icon" href="../static/svg/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../static/css/style.css?v=7">
-  <script src="../static/js/theme.js?v=7"></script>
-  <script src="../static/js/crypto.js?v=7" defer></script>
-  <script src="../static/js/store.js?v=7" defer></script>
-  <script src="../static/js/prompts.js?v=7" defer></script>
-  <script src="../static/js/rich-text.js?v=7" defer></script>
-  <script src="../static/js/rich-editor.js?v=7" defer></script>
-  <script src="../static/js/emojis.js?v=7" defer></script>
-  <script src="../static/js/select.js?v=7" defer></script>
-  <script src="../static/js/lock.js?v=7" defer></script>
-  <script src="../static/js/rich-popups.js?v=7" defer></script>
-  <script src="../static/js/main.js?v=7" defer></script>
+  <link rel="apple-touch-icon" href="../static/images/app-icon-180.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="stylesheet" href="../static/css/style.css?v=8">
+  <script src="../static/js/theme.js?v=8"></script>
+  <script src="../static/js/crypto.js?v=8" defer></script>
+  <script src="../static/js/store.js?v=8" defer></script>
+  <script src="../static/js/prompts.js?v=8" defer></script>
+  <script src="../static/js/rich-text.js?v=8" defer></script>
+  <script src="../static/js/rich-editor.js?v=8" defer></script>
+  <script src="../static/js/emojis.js?v=8" defer></script>
+  <script src="../static/js/select.js?v=8" defer></script>
+  <script src="../static/js/lock.js?v=8" defer></script>
+  <script src="../static/js/rich-popups.js?v=8" defer></script>
+  <script src="../static/js/main.js?v=8" defer></script>
+  <script src="../static/js/pwa.js?v=8" defer></script>
 </head>
 <body>
   <a class="skiplink" href="#main">Skip to content</a>
@@ -141,6 +146,16 @@
     </section>
   </main>
   <footer id="bottom">
+    <section class="backup card" id="install-card" aria-labelledby="install-heading" hidden>
+      <h2 id="install-heading">Install as an app</h2>
+      <p>Get Daily Notes on your home screen, in its own window. It also works without internet.</p>
+      <div id="install-apple" hidden>
+        <p>In Safari, tap the Share button, then <strong>Add to Home Screen</strong>. The installed app starts empty and doesn't share entries with Safari. If you have entries here, download a backup first and restore it in the app.</p>
+      </div>
+      <div class="backup__actions">
+        <button class="button primary button--compact" type="button" id="install-button" hidden>Install</button>
+      </div>
+    </section>
     <section class="backup card" aria-labelledby="passcode-heading">
       <h2 id="passcode-heading">Passcode lock</h2>
       <p id="passcode-status"></p>

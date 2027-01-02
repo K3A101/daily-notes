@@ -303,17 +303,20 @@ function usePrompt() {
 
 /* Backup */
 
-function downloadBackup() {
+async function downloadBackup() {
   if (!saveNow()) return;
   const entries = JournalStore.all();
   if (!entries.length) {
     showMessage('There are no entries to back up yet.');
     return;
   }
-  const url = URL.createObjectURL(new Blob([JournalStore.toJSON(entries)], { type: 'application/json' }));
+  const name = `daily-notes-backup-${JournalStore.toDay(new Date())}.json`;
+  const file = new File([JournalStore.toJSON(entries)], name, { type: 'application/json' });
+  if (await JournalApp.shareFile(file)) return;
+  const url = URL.createObjectURL(file);
   const link = document.createElement('a');
   link.href = url;
-  link.download = `daily-notes-backup-${JournalStore.toDay(new Date())}.json`;
+  link.download = name;
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
