@@ -6,6 +6,7 @@ let isStored = false;     // Whether that entry exists in storage
 let isDirty = false;      // Whether the editor has changes that aren't stored
 let saveTimer = null;
 let currentPrompt = '';
+const bodyEditor = createRichEditor(el('body'), el('body-toolbar'), el('body-label'));
 
 function newDraft() {
   const now = new Date();
@@ -14,6 +15,7 @@ function newDraft() {
     date: JournalStore.toDay(now),
     title: '',
     body: '',
+    rich: '',
     mood: '',
     tags: [],
     createdAt: now.toISOString(),
@@ -131,11 +133,11 @@ let readingId = '';
 function fillReader(id) {
   const entry = JournalStore.all().find((item) => item.id === id);
   if (!entry) return false;
-  const body = entry.body.trim();
+  const isEmpty = !entry.body.trim();
   el('reader-date').textContent = formatDate(entry.date);
   el('reader-title').textContent = entry.title.trim() || 'Untitled';
-  el('reader-body').textContent = body || 'There is no text in this entry.';
-  el('reader-body').classList.toggle('reader__body--empty', !body);
+  el('reader-body').replaceChildren(isEmpty ? 'There is no text in this entry.' : RichText.render(entry));
+  el('reader-body').classList.toggle('reader__body--empty', isEmpty);
   el('reader-labels').replaceChildren(...labelsOf(entry).flatMap((label) => [createPart('label', label), ' ']));
   return true;
 }
@@ -164,7 +166,7 @@ function editFromReader() {
 function fillEditor() {
   el('title').value = current.title;
   el('date').value = current.date;
-  el('body').value = current.body;
+  bodyEditor.setValue(current);
   el('tags').value = current.tags.join(', ');
   document.querySelector(`input[name="mood"][value="${current.mood}"]`).checked = true;
   updateEditorState();
@@ -187,7 +189,7 @@ function readEditor() {
   return {
     ...current,
     title: el('title').value,
-    body: el('body').value,
+    ...bodyEditor.getValue(),
     date: JournalStore.isDay(date) ? date : current.date,
     mood: document.querySelector('input[name="mood"]:checked').value,
     tags: JournalStore.parseTags(el('tags').value),
@@ -287,10 +289,13 @@ function nextPrompt() {
 }
 
 function usePrompt() {
-  if (!el('title').value.trim()) el('title').value = currentPrompt;
-  else el('body').value = `${el('body').value.trimEnd()}\n\n${currentPrompt}\n`.trimStart();
+  if (!el('title').value.trim()) {
+    el('title').value = currentPrompt;
+    el('body').focus();
+  } else {
+    bodyEditor.appendParagraph(currentPrompt);
+  }
   scheduleSave();
-  el('body').focus();
 }
 
 /* Backup */

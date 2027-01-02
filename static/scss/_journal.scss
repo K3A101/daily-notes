@@ -452,11 +452,7 @@ body {
   }
 
   &__body {
-    font-size: 1.7rem;
-    line-height: 1.8;
     margin: 1.6rem 0 0;
-    overflow-wrap: anywhere;
-    white-space: pre-wrap; // Keeps the line breaks of the entry
 
     &--empty {
       color: var(--muted);

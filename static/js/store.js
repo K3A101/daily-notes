@@ -50,6 +50,7 @@ const JournalStore = (() => {
       date: raw.date,
       title: text(raw.title),
       body: text(raw.body),
+      rich: text(raw.rich), // Made safe by rich-text.js when it is shown
       mood: MOODS.some((mood) => mood.id === raw.mood) ? raw.mood : '',
       tags: Array.isArray(raw.tags) ? parseTags(raw.tags.map(text).join(',')) : [],
       createdAt: time(raw.createdAt),

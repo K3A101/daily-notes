@@ -1,6 +1,6 @@
 # Daily Notes
 
-A private journal that runs in your browser. Write entries, add a mood and tags, search them, and keep a daily streak.
+A private journal that runs in your browser. Write entries with simple formatting, add a mood and tags, search them, and keep a daily streak.
 
 ## Your entries stay with you
 

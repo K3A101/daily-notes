@@ -6,14 +6,16 @@
   <title>Daily Notes</title>
   <meta name="description" content="A private journal that stays in your own browser.">
   <link rel="icon" href="../static/svg/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../static/css/style.css?v=5">
-  <script src="../static/js/theme.js?v=5"></script>
-  <script src="../static/js/crypto.js?v=5" defer></script>
-  <script src="../static/js/store.js?v=5" defer></script>
-  <script src="../static/js/prompts.js?v=5" defer></script>
-  <script src="../static/js/select.js?v=5" defer></script>
-  <script src="../static/js/lock.js?v=5" defer></script>
-  <script src="../static/js/main.js?v=5" defer></script>
+  <link rel="stylesheet" href="../static/css/style.css?v=6">
+  <script src="../static/js/theme.js?v=6"></script>
+  <script src="../static/js/crypto.js?v=6" defer></script>
+  <script src="../static/js/store.js?v=6" defer></script>
+  <script src="../static/js/prompts.js?v=6" defer></script>
+  <script src="../static/js/rich-text.js?v=6" defer></script>
+  <script src="../static/js/rich-editor.js?v=6" defer></script>
+  <script src="../static/js/select.js?v=6" defer></script>
+  <script src="../static/js/lock.js?v=6" defer></script>
+  <script src="../static/js/main.js?v=6" defer></script>
 </head>
 <body>
   <a class="skiplink" href="#main">Skip to content</a>
@@ -100,8 +102,19 @@
               </div>
             </div>
             <div class="field">
-              <label class="field__label" for="body">Your thoughts</label>
-              <textarea class="field__input field__input--body" id="body"></textarea>
+              <span class="field__label" id="body-label">Your thoughts</span>
+              <div class="rich-editor">
+                <div class="rich-editor__toolbar" id="body-toolbar" role="toolbar" aria-label="Formatting" aria-controls="body">
+                  <button class="rich-editor__button" type="button" data-format="bold" aria-label="Bold" title="Bold" aria-pressed="false"><strong aria-hidden="true">B</strong></button>
+                  <button class="rich-editor__button" type="button" data-format="italic" aria-label="Italic" title="Italic" aria-pressed="false"><em aria-hidden="true">I</em></button>
+                  <button class="rich-editor__button" type="button" data-format="underline" aria-label="Underline" title="Underline" aria-pressed="false"><u aria-hidden="true">U</u></button>
+                  <button class="rich-editor__button" type="button" data-format="heading" aria-label="Heading" title="Heading" aria-pressed="false"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3v10M12 3v10M4 8h8"/></svg></button>
+                  <button class="rich-editor__button" type="button" data-format="quote" aria-label="Quote" title="Quote" aria-pressed="false"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3v10M7 5h7M7 8h7M7 11h4"/></svg></button>
+                  <button class="rich-editor__button" type="button" data-format="bullets" aria-label="Bulleted list" title="Bulleted list" aria-pressed="false"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 4H14M6.5 8H14M6.5 12H14M2.5 4h.01M2.5 8h.01M2.5 12h.01"/></svg></button>
+                  <button class="rich-editor__button" type="button" data-format="numbers" aria-label="Numbered list" title="Numbered list" aria-pressed="false"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M7.5 4H14M7.5 8H14M7.5 12H14M2 3l1.3-.8V6M2 10.3c.3-1.2 2.3-1 2 .3L2 13.5h2.3"/></svg></button>
+                </div>
+                <div class="rich-editor__text rich-text" id="body" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="body-label"></div>
+              </div>
             </div>
             <fieldset class="moods">
               <legend class="field__label">Mood</legend>
@@ -154,7 +167,7 @@
       </header>
       <div class="reader__content" id="reader-content" tabindex="0" role="group" aria-labelledby="reader-title">
         <h2 class="reader__title" id="reader-title" tabindex="-1"></h2>
-        <p class="reader__body" id="reader-body"></p>
+        <div class="reader__body rich-text" id="reader-body"></div>
         <p class="reader__labels" id="reader-labels"></p>
       </div>
     </article>

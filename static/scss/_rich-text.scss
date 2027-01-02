@@ -1,0 +1,114 @@
+@use 'helpers/mixins' as *;
+// Formatted text in the editor and the reading popup, and the formatting toolbar
+
+.rich-text {
+  font-size: 1.7rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+
+  p, h3, blockquote, ul, ol {
+    font-size: inherit;
+    line-height: inherit;
+    margin: 0 0 1.4rem;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  h3 {
+    font-size: 2.3rem;
+    font-weight: 400; // Leaves room to make words in a heading bold
+    line-height: 1.35;
+  }
+
+  blockquote {
+    border-left: .3rem solid var(--secondary);
+    color: var(--muted);
+    font-family: var(--font-heading);
+    font-style: normal;
+    padding: .2rem 0 .2rem 1.6rem;
+
+    // Each paragraph is its own quote; together they look like one
+    + blockquote {
+      margin-top: -1.4rem;
+      padding-top: 1rem;
+    }
+  }
+
+  ul, ol {
+    padding-left: 2.6rem;
+  }
+
+  li {
+    margin-bottom: .4rem;
+
+    &::marker {
+      color: var(--link);
+    }
+
+    > ul, > ol {
+      margin: .4rem 0 0;
+    }
+  }
+}
+
+.rich-editor {
+  background: var(--surface);
+  border: .1rem solid var(--border);
+  border-radius: 1.6rem;
+
+  &:has(.rich-editor__text:focus-visible) {
+    outline: .3rem solid var(--link);
+    outline-offset: .2rem;
+  }
+
+  // Stays in view while a long entry scrolls
+  &__toolbar {
+    background: var(--background-light);
+    border-radius: 1.5rem 1.5rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .2rem;
+    padding: .4rem;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
+
+  &__button {
+    align-items: center;
+    background: none;
+    border: 0;
+    border-radius: 1.1rem;
+    color: var(--text);
+    cursor: pointer;
+    display: flex;
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    height: 4.4rem;
+    justify-content: center;
+    padding: 0;
+    width: 4rem;
+
+    &:hover {
+      background: var(--background-dark);
+    }
+
+    &[aria-pressed='true'] {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .icon {
+      height: 1.8rem;
+      width: 1.8rem;
+    }
+  }
+
+  &__text {
+    min-height: 28rem;
+    outline: none; // Shown around the whole editor instead
+    padding: 1.6rem;
+  }
+}

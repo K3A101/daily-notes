@@ -442,12 +442,6 @@ main .p-x-l {
   padding: 1rem 1.6rem;
   width: 100%;
 }
-.field__input--body {
-  line-height: 1.8;
-  min-height: 32rem;
-  padding-block: 1.6rem;
-  resize: vertical;
-}
 
 .checkbox {
   align-items: center;
@@ -625,6 +619,100 @@ button.button.button--compact.button--danger {
 :focus-visible {
   outline: 0.3rem solid var(--link);
   outline-offset: 0.2rem;
+}
+
+.rich-text {
+  font-size: 1.7rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.rich-text p, .rich-text h3, .rich-text blockquote, .rich-text ul, .rich-text ol {
+  font-size: inherit;
+  line-height: inherit;
+  margin: 0 0 1.4rem;
+}
+.rich-text p:last-child, .rich-text h3:last-child, .rich-text blockquote:last-child, .rich-text ul:last-child, .rich-text ol:last-child {
+  margin-bottom: 0;
+}
+.rich-text h3 {
+  font-size: 2.3rem;
+  font-weight: 400;
+  line-height: 1.35;
+}
+.rich-text blockquote {
+  border-left: 0.3rem solid var(--secondary);
+  color: var(--muted);
+  font-family: var(--font-heading);
+  font-style: normal;
+  padding: 0.2rem 0 0.2rem 1.6rem;
+}
+.rich-text blockquote + blockquote {
+  margin-top: -1.4rem;
+  padding-top: 1rem;
+}
+.rich-text ul, .rich-text ol {
+  padding-left: 2.6rem;
+}
+.rich-text li {
+  margin-bottom: 0.4rem;
+}
+.rich-text li::marker {
+  color: var(--link);
+}
+.rich-text li > ul, .rich-text li > ol {
+  margin: 0.4rem 0 0;
+}
+
+.rich-editor {
+  background: var(--surface);
+  border: 0.1rem solid var(--border);
+  border-radius: 1.6rem;
+}
+.rich-editor:has(.rich-editor__text:focus-visible) {
+  outline: 0.3rem solid var(--link);
+  outline-offset: 0.2rem;
+}
+.rich-editor__toolbar {
+  background: var(--background-light);
+  border-radius: 1.5rem 1.5rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+  padding: 0.4rem;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+.rich-editor__button {
+  align-items: center;
+  background: none;
+  border: 0;
+  border-radius: 1.1rem;
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  height: 4.4rem;
+  justify-content: center;
+  padding: 0;
+  width: 4rem;
+}
+.rich-editor__button:hover {
+  background: var(--background-dark);
+}
+.rich-editor__button[aria-pressed=true] {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.rich-editor__button .icon {
+  height: 1.8rem;
+  width: 1.8rem;
+}
+.rich-editor__text {
+  min-height: 28rem;
+  outline: none;
+  padding: 1.6rem;
 }
 
 body {
@@ -1035,11 +1123,7 @@ body {
   overflow-wrap: anywhere;
 }
 .reader__body {
-  font-size: 1.7rem;
-  line-height: 1.8;
   margin: 1.6rem 0 0;
-  overflow-wrap: anywhere;
-  white-space: pre-wrap;
 }
 .reader__body--empty {
   color: var(--muted);

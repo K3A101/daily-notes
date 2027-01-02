@@ -7,6 +7,7 @@ Claude updates this file whenever I ask for changes (see CLAUDE.md).
 
 ### Added
 - Popup to read an entry, with a pencil button that opens the edit form (`templates/index.html`, `static/js/main.js`).
+- Formatting editor for "Your thoughts" with bold, italic, underline, headings, quotes and lists (`static/js/rich-editor.js`, `static/js/rich-text.js`, `_rich-text.scss`).
 
 ### Changed
 - Clicking an entry in the list opens the popup instead of the edit form.

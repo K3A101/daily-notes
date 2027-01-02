@@ -24,6 +24,7 @@ Daily Notes/
 │   │   ├── _structure.scss # Base layout (body, skiplink, grids, padding utilities)
 │   │   ├── _nav.scss       # Navigation
 │   │   ├── _forms.scss     # Inputs, buttons, form elements
+│   │   ├── _rich-text.scss # Formatted text and the formatting editor
 │   │   ├── _journal.scss   # Entry list, editor, dialog
 │   │   └── helpers/
 │   │       └── _mixins.scss # Reusable mixins (breakpoints, etc.)
@@ -92,13 +93,18 @@ Daily Notes/
 ## JavaScript
 
 - Vanilla JS in `static/js/`, loaded with `<script src="..." defer>`.
-- Classic scripts, not ES modules, so the page also works when opened as a file. `theme.js` sets dark mode before first paint, `crypto.js` does the encryption, `store.js` is the only file that touches saved entries (localStorage), `lock.js` runs the lock screen and passcode settings, `prompts.js` holds the writing prompts, `select.js` turns a `<select>` into the custom dropdown (call `refresh()` after changing its options or value from code), `main.js` runs the page.
+- Classic scripts, not ES modules, so the page also works when opened as a file. `theme.js` sets dark mode before first paint, `crypto.js` does the encryption, `store.js` is the only file that touches saved entries (localStorage), `lock.js` runs the lock screen and passcode settings, `prompts.js` holds the writing prompts, `rich-text.js` cleans and converts formatted text, `rich-editor.js` runs the formatting editor, `select.js` turns a `<select>` into the custom dropdown (call `refresh()` after changing its options or value from code), `main.js` runs the page.
 
 ## Fonts & assets
 
 - Fonts: body `system-ui`, headings Iowan Old Style / Palatino / Georgia. All come with the device, so nothing is downloaded (set in `_variables.scss`).
 - Icons go in `static/svg/`, images in `static/images/`.
 - Optimize images before adding them.
+
+## Formatted text
+
+- An entry's `body` is always plain text (used for search and the list). `rich` holds the same text as HTML, only when it has formatting. Entries from before the editor have no `rich` and need no conversion.
+- To support another format, add it in `rich-text.js` (what is allowed), `rich-editor.js` (the command), the toolbar in `templates/index.html` and `_rich-text.scss`.
 
 ## Passcode lock
 
@@ -132,5 +138,5 @@ Daily Notes/
 - Ignore `node_modules/`, `.idea/`, and `.DS_Store`.
 - Update `CHANGELOG.md` for every change I ask for (see Changelog above).
 - Never commit real journal entries or backup files; the repository is public.
-- Show entry text with `textContent`, never `innerHTML`.
+- Show entry text with `textContent`, or with `RichText.render()` for formatted text. Never put saved or pasted HTML on the page any other way.
 - The root `index.html` only forwards to `templates/index.html`, so GitHub Pages has a start page. Keep it.
