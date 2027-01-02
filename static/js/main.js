@@ -54,18 +54,24 @@ function matchesFilters(entry) {
     && (!tag || entry.tags.includes(tag));
 }
 
-function createCard(entry) {
-  const part = (name, text) => {
-    const span = document.createElement('span');
-    span.className = `entry-card__${name}`;
-    span.textContent = text;
-    return span;
-  };
+function labelsOf(entry) {
   const mood = moodOf(entry.mood);
-  const labels = [
+  return [
     mood && `${mood.icon} ${mood.label}`,
     ...entry.tags.map((tag) => `#${tag}`),
   ].filter(Boolean);
+}
+
+function createPart(className, text) {
+  const span = document.createElement('span');
+  span.className = className;
+  span.textContent = text;
+  return span;
+}
+
+function createCard(entry) {
+  const part = (name, text) => createPart(`entry-card__${name}`, text);
+  const labels = labelsOf(entry);
 
   const button = document.createElement('button');
   button.type = 'button';
@@ -76,11 +82,13 @@ function createCard(entry) {
   if (entry.body.trim()) surface.append(part('snippet', entry.body.trim().slice(0, 200)));
   if (labels.length) {
     const row = part('labels', '');
-    labels.forEach((label) => row.append(part('label', label), ' '));
+    labels.forEach((label) => row.append(createPart('label', label), ' '));
     surface.append(row);
   }
   button.append(part('date', formatDate(entry.date)), ' ', surface);
-  button.addEventListener('click', () => openEntry(entry.id));
+  button.dataset.id = entry.id;
+  button.setAttribute('aria-haspopup', 'dialog');
+  button.addEventListener('click', () => readEntry(entry.id));
 
   const item = document.createElement('li');
   item.className = 'entries__item';
@@ -113,6 +121,42 @@ function renderList() {
 
   const days = JournalStore.streak(entries);
   el('streak').textContent = days ? `${days}-day streak` : 'Write today to start a streak';
+}
+
+/* Reading an entry */
+
+let readingId = '';
+
+// Returns false if the entry no longer exists
+function fillReader(id) {
+  const entry = JournalStore.all().find((item) => item.id === id);
+  if (!entry) return false;
+  const body = entry.body.trim();
+  el('reader-date').textContent = formatDate(entry.date);
+  el('reader-title').textContent = entry.title.trim() || 'Untitled';
+  el('reader-body').textContent = body || 'There is no text in this entry.';
+  el('reader-body').classList.toggle('reader__body--empty', !body);
+  el('reader-labels').replaceChildren(...labelsOf(entry).flatMap((label) => [createPart('label', label), ' ']));
+  return true;
+}
+
+function readEntry(id) {
+  if (!saveNow()) return; // So the popup also shows what was just typed
+  if (!fillReader(id)) {
+    renderList();
+    return;
+  }
+  readingId = id;
+  el('reader').showModal();
+  el('reader-content').scrollTop = 0;
+  el('reader-title').focus();
+}
+
+function editFromReader() {
+  const id = readingId;
+  readingId = ''; // Keeps the focus from going back to the list
+  el('reader').close();
+  openEntry(id);
 }
 
 /* Editor */
@@ -285,6 +329,7 @@ async function restoreBackup(file) {
 
 // Storage changed outside the editor (another tab, or a restored backup)
 function syncFromStorage() {
+  if (el('reader').open && !fillReader(readingId)) el('reader').close();
   if (isStored && !isDirty) {
     const latest = JournalStore.all().find((entry) => entry.id === current.id);
     if (!latest) {
@@ -342,6 +387,18 @@ el('prompt-use').addEventListener('click', usePrompt);
 el('theme-toggle').addEventListener('click', () => {
   JournalTheme.toggle();
   updateThemeButton();
+});
+
+el('reader-edit').addEventListener('click', editFromReader);
+el('reader-close').addEventListener('click', () => el('reader').close());
+// The popup's content fills it completely, so a click on the dialog itself is next to it
+el('reader').addEventListener('click', (event) => {
+  if (event.target === el('reader')) el('reader').close();
+});
+el('reader').addEventListener('close', () => {
+  const cards = [...document.querySelectorAll('.entry-card')];
+  cards.find((card) => card.dataset.id === readingId)?.focus();
+  readingId = '';
 });
 
 el('delete-entry').addEventListener('click', () => {

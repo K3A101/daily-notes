@@ -235,6 +235,14 @@ button.button.button--compact {
     color: var(--on-primary);
   }
 
+  &.button--icon {
+    color: var(--link);
+    flex: none;
+    height: 4.4rem;
+    padding: 0;
+    width: 4.4rem;
+  }
+
   &.button--danger {
     border-color: var(--danger);
     color: var(--danger);

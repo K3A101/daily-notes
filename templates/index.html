@@ -6,14 +6,14 @@
   <title>Daily Notes</title>
   <meta name="description" content="A private journal that stays in your own browser.">
   <link rel="icon" href="../static/svg/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../static/css/style.css?v=3">
-  <script src="../static/js/theme.js?v=3"></script>
-  <script src="../static/js/crypto.js?v=3" defer></script>
-  <script src="../static/js/store.js?v=3" defer></script>
-  <script src="../static/js/prompts.js?v=3" defer></script>
-  <script src="../static/js/select.js?v=3" defer></script>
-  <script src="../static/js/lock.js?v=3" defer></script>
-  <script src="../static/js/main.js?v=3" defer></script>
+  <link rel="stylesheet" href="../static/css/style.css?v=4">
+  <script src="../static/js/theme.js?v=4"></script>
+  <script src="../static/js/crypto.js?v=4" defer></script>
+  <script src="../static/js/store.js?v=4" defer></script>
+  <script src="../static/js/prompts.js?v=4" defer></script>
+  <script src="../static/js/select.js?v=4" defer></script>
+  <script src="../static/js/lock.js?v=4" defer></script>
+  <script src="../static/js/main.js?v=4" defer></script>
 </head>
 <body>
   <a class="skiplink" href="#main">Skip to content</a>
@@ -140,6 +140,25 @@
       </div>
     </section>
   </footer>
+
+  <dialog class="dialog dialog--reader" id="reader" aria-labelledby="reader-title">
+    <article class="reader">
+      <header class="reader__top">
+        <p class="reader__date" id="reader-date"></p>
+        <button class="button secondary button--compact button--icon" type="button" id="reader-edit" aria-label="Edit entry" title="Edit entry">
+          <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14l.8-3.4 8-8a1.4 1.4 0 012 0l.6.6a1.4 1.4 0 010 2l-8 8zM9.5 3.9l2.6 2.6"/></svg>
+        </button>
+        <button class="button secondary button--compact button--icon" type="button" id="reader-close" aria-label="Close" title="Close">
+          <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>
+        </button>
+      </header>
+      <div class="reader__content" id="reader-content" tabindex="0" role="group" aria-labelledby="reader-title">
+        <h2 class="reader__title" id="reader-title" tabindex="-1"></h2>
+        <p class="reader__body" id="reader-body"></p>
+        <p class="reader__labels" id="reader-labels"></p>
+      </div>
+    </article>
+  </dialog>
 
   <dialog class="dialog" id="delete-dialog" aria-labelledby="delete-heading">
     <form method="dialog">

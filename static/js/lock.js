@@ -36,6 +36,7 @@ const JournalLock = (() => {
     if (isLocking || isShowing() || !JournalStore.hasPasscode()) return;
     if (!saveNow()) return;
     isLocking = true;
+    document.querySelectorAll('dialog[open]').forEach((dialog) => dialog.close());
     setAppHidden(true);
     if (await JournalStore.flush()) {
       window.location.reload();

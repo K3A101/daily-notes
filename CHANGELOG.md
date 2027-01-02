@@ -3,6 +3,15 @@
 All notable changes to Daily Notes are listed here, newest first.
 Claude updates this file whenever I ask for changes (see CLAUDE.md).
 
+## 2027-01-02
+
+### Added
+- Popup to read an entry, with a pencil button that opens the edit form (`templates/index.html`, `static/js/main.js`).
+
+### Changed
+- Clicking an entry in the list opens the popup instead of the edit form.
+- Locking the journal closes any open popup first (`static/js/lock.js`).
+
 ## 2026-12-31
 
 ### Added

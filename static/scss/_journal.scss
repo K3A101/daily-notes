@@ -1,5 +1,5 @@
 @use 'helpers/mixins' as *;
-// Greeting, lock screen, entry timeline, editor, backup area and delete dialog
+// Greeting, lock screen, entry timeline, reading popup, editor, backup area and delete dialog
 
 body {
   margin: 0;
@@ -266,17 +266,18 @@ body {
     gap: .6rem;
     margin-top: .4rem;
   }
+}
 
-  &__label {
-    background: var(--background-light);
-    border-radius: 10rem;
-    color: var(--link);
-    font-size: 1.3rem;
-    font-weight: 600;
-    line-height: 1.4;
-    overflow-wrap: anywhere;
-    padding: .4rem 1.2rem;
-  }
+// A mood or tag
+.label {
+  background: var(--background-light);
+  border-radius: 10rem;
+  color: var(--link);
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  padding: .4rem 1.2rem;
 }
 
 .editor {
@@ -392,6 +393,86 @@ body {
     display: flex;
     flex-wrap: wrap;
     gap: 1.2rem;
+  }
+}
+
+.dialog--reader {
+  max-width: min(68rem, 100% - 3rem);
+  overflow: hidden;
+  padding: 0;
+  width: 100%;
+}
+
+.reader {
+  display: flex;
+  flex-direction: column;
+  max-height: 85vh;
+  max-height: 85dvh;
+
+  &__top {
+    align-items: center;
+    display: flex;
+    gap: .8rem;
+    padding: 1.6rem 1.6rem .8rem 2.4rem;
+
+    @include respond-to('from-md') {
+      padding: 2.4rem 2.4rem .8rem 4rem;
+    }
+  }
+
+  &__date {
+    color: var(--muted);
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: .06em;
+    margin: 0 auto 0 0;
+    text-transform: uppercase;
+  }
+
+  // Long entries scroll here, so the buttons stay in view
+  &__content {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: .8rem 2.4rem 3.2rem;
+
+    @include respond-to('from-md') {
+      padding: .8rem 4rem 4rem;
+    }
+
+    &:focus-visible {
+      outline-offset: -.4rem;
+    }
+  }
+
+  .reader__title {
+    font-size: 3rem;
+    line-height: 1.25;
+    outline: none; // Only focused by script, to start reading here
+    overflow-wrap: anywhere;
+  }
+
+  &__body {
+    font-size: 1.7rem;
+    line-height: 1.8;
+    margin: 1.6rem 0 0;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap; // Keeps the line breaks of the entry
+
+    &--empty {
+      color: var(--muted);
+      font-style: italic;
+    }
+  }
+
+  &__labels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+    margin: 2.4rem 0 0;
+
+    &:empty {
+      display: none;
+    }
   }
 }
 
