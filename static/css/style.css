@@ -970,7 +970,7 @@ body {
   padding: 3.2rem;
 }
 .dialog::backdrop {
-  background: rgba(43, 33, 18, 0.55);
+  background: rgba(18, 12, 5, 0.82);
 }
 .dialog h2 {
   font-size: 2.6rem;

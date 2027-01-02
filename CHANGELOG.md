@@ -11,6 +11,7 @@ Claude updates this file whenever I ask for changes (see CLAUDE.md).
 ### Changed
 - Clicking an entry in the list opens the popup instead of the edit form.
 - Locking the journal closes any open popup first (`static/js/lock.js`).
+- Darker backdrop behind all popups (`_journal.scss`).
 
 ## 2026-12-31
 
