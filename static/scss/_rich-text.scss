@@ -16,6 +16,35 @@
     }
   }
 
+  a {
+    color: var(--link);
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+
+  code, pre {
+    background: var(--background-light);
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: .88em;
+  }
+
+  code {
+    border-radius: .6rem;
+    padding: .15em .4em;
+  }
+
+  pre {
+    border-radius: 1.2rem;
+    line-height: 1.6;
+    margin: 0 0 1.4rem;
+    padding: 1.2rem 1.6rem;
+    white-space: pre-wrap;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
   h3 {
     font-size: 2.3rem;
     font-weight: 400; // Leaves room to make words in a heading bold
@@ -100,6 +129,12 @@
       color: var(--on-primary);
     }
 
+    &[aria-disabled='true'] {
+      background: none;
+      cursor: default;
+      opacity: .4;
+    }
+
     .icon {
       height: 1.8rem;
       width: 1.8rem;
@@ -110,5 +145,79 @@
     min-height: 28rem;
     outline: none; // Shown around the whole editor instead
     padding: 1.6rem;
+
+    // Browsers add their own sizes while editing; these are never saved
+    [style] {
+      font-size: inherit !important;
+    }
+
+    code[style] {
+      font-size: .88em !important;
+    }
+  }
+}
+
+.emoji-picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-sm);
+  max-height: 70vh;
+  max-height: 70dvh;
+  width: 40rem;
+  max-width: 100%;
+
+  &__top {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  &__empty {
+    color: var(--muted);
+    margin: 0;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  &__list {
+    margin: 0 -.4rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0 .4rem .4rem;
+  }
+
+  &__group {
+    color: var(--muted);
+    font-family: var(--font-body);
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin: 1.2rem 0 .4rem;
+  }
+
+  &__grid {
+    display: grid;
+    gap: .2rem;
+    grid-template-columns: repeat(auto-fill, minmax(4.4rem, 1fr));
+  }
+
+  &__emoji {
+    background: none;
+    border: 0;
+    border-radius: 1.1rem;
+    cursor: pointer;
+    font-size: 2.6rem;
+    height: 4.4rem;
+    line-height: 1;
+    padding: 0;
+
+    &:hover {
+      background: var(--background-light);
+    }
+
+    &:focus-visible {
+      outline-offset: -.3rem;
+    }
   }
 }

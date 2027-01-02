@@ -93,7 +93,7 @@ Daily Notes/
 ## JavaScript
 
 - Vanilla JS in `static/js/`, loaded with `<script src="..." defer>`.
-- Classic scripts, not ES modules, so the page also works when opened as a file. `theme.js` sets dark mode before first paint, `crypto.js` does the encryption, `store.js` is the only file that touches saved entries (localStorage), `lock.js` runs the lock screen and passcode settings, `prompts.js` holds the writing prompts, `rich-text.js` cleans and converts formatted text, `rich-editor.js` runs the formatting editor, `select.js` turns a `<select>` into the custom dropdown (call `refresh()` after changing its options or value from code), `main.js` runs the page.
+- Classic scripts, not ES modules, so the page also works when opened as a file. `theme.js` sets dark mode before first paint, `crypto.js` does the encryption, `store.js` is the only file that touches saved entries (localStorage), `lock.js` runs the lock screen and passcode settings, `prompts.js` holds the writing prompts, `rich-text.js` cleans and converts formatted text, `rich-editor.js` runs the formatting editor, `rich-popups.js` its link and emoji popups, `emojis.js` holds the emoji list, `select.js` turns a `<select>` into the custom dropdown (call `refresh()` after changing its options or value from code), `main.js` runs the page.
 
 ## Fonts & assets
 
@@ -104,6 +104,8 @@ Daily Notes/
 ## Formatted text
 
 - An entry's `body` is always plain text (used for search and the list). `rich` holds the same text as HTML, only when it has formatting. Entries from before the editor have no `rich` and need no conversion.
+- Links may only go to web and email addresses; `RichText.toAddress()` checks this. Images are not allowed.
+- `lock.js` defines `el()`, so scripts that use it must load after `lock.js`.
 - To support another format, add it in `rich-text.js` (what is allowed), `rich-editor.js` (the command), the toolbar in `templates/index.html` and `_rich-text.scss`.
 
 ## Passcode lock

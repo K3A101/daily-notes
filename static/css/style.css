@@ -634,6 +634,30 @@ button.button.button--compact.button--danger {
 .rich-text p:last-child, .rich-text h3:last-child, .rich-text blockquote:last-child, .rich-text ul:last-child, .rich-text ol:last-child {
   margin-bottom: 0;
 }
+.rich-text a {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.rich-text code, .rich-text pre {
+  background: var(--background-light);
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.88em;
+}
+.rich-text code {
+  border-radius: 0.6rem;
+  padding: 0.15em 0.4em;
+}
+.rich-text pre {
+  border-radius: 1.2rem;
+  line-height: 1.6;
+  margin: 0 0 1.4rem;
+  padding: 1.2rem 1.6rem;
+  white-space: pre-wrap;
+}
+.rich-text pre:last-child {
+  margin-bottom: 0;
+}
 .rich-text h3 {
   font-size: 2.3rem;
   font-weight: 400;
@@ -705,6 +729,11 @@ button.button.button--compact.button--danger {
   background: var(--primary);
   color: var(--on-primary);
 }
+.rich-editor__button[aria-disabled=true] {
+  background: none;
+  cursor: default;
+  opacity: 0.4;
+}
 .rich-editor__button .icon {
   height: 1.8rem;
   width: 1.8rem;
@@ -713,6 +742,68 @@ button.button.button--compact.button--danger {
   min-height: 28rem;
   outline: none;
   padding: 1.6rem;
+}
+.rich-editor__text [style] {
+  font-size: inherit !important;
+}
+.rich-editor__text code[style] {
+  font-size: 0.88em !important;
+}
+
+.emoji-picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-sm);
+  max-height: 70vh;
+  max-height: 70dvh;
+  width: 40rem;
+  max-width: 100%;
+}
+.emoji-picker__top {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+.emoji-picker__empty {
+  color: var(--muted);
+  margin: 0;
+}
+.emoji-picker__empty:empty {
+  display: none;
+}
+.emoji-picker__list {
+  margin: 0 -0.4rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 0.4rem 0.4rem;
+}
+.emoji-picker__group {
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin: 1.2rem 0 0.4rem;
+}
+.emoji-picker__grid {
+  display: grid;
+  gap: 0.2rem;
+  grid-template-columns: repeat(auto-fill, minmax(4.4rem, 1fr));
+}
+.emoji-picker__emoji {
+  background: none;
+  border: 0;
+  border-radius: 1.1rem;
+  cursor: pointer;
+  font-size: 2.6rem;
+  height: 4.4rem;
+  line-height: 1;
+  padding: 0;
+}
+.emoji-picker__emoji:hover {
+  background: var(--background-light);
+}
+.emoji-picker__emoji:focus-visible {
+  outline-offset: -0.3rem;
 }
 
 body {
@@ -1069,6 +1160,12 @@ body {
   display: flex;
   flex-wrap: wrap;
   gap: 1.2rem;
+}
+
+@media screen and (max-width: 575px) {
+  .dialog--emoji {
+    padding: 2rem;
+  }
 }
 
 .dialog--reader {

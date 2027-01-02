@@ -396,6 +396,12 @@ body {
   }
 }
 
+.dialog--emoji {
+  @include respond-to('up-to-xs') {
+    padding: 2rem;
+  }
+}
+
 .dialog--reader {
   max-width: min(68rem, 100% - 3rem);
   overflow: hidden;

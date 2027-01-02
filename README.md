@@ -32,7 +32,7 @@ npm install
 npm run watch
 ```
 
-Open `index.html` in a browser. Edit styles in `static/scss/`, never in `static/css/`. Writing prompts are in `static/js/prompts.js`.
+Open `index.html` in a browser. Edit styles in `static/scss/`, never in `static/css/`. Writing prompts are in `static/js/prompts.js`, and the emojis in the picker are in `static/js/emojis.js`.
 
 ## Publish with GitHub Pages
 

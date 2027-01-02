@@ -6,7 +6,10 @@ let isStored = false;     // Whether that entry exists in storage
 let isDirty = false;      // Whether the editor has changes that aren't stored
 let saveTimer = null;
 let currentPrompt = '';
-const bodyEditor = createRichEditor(el('body'), el('body-toolbar'), el('body-label'));
+const bodyEditor = createRichEditor(el('body'), el('body-toolbar'), el('body-label'), {
+  link: () => RichPopups.openLink(bodyEditor),
+  emoji: () => RichPopups.openEmoji(bodyEditor),
+});
 
 function newDraft() {
   const now = new Date();
